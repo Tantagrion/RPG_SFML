@@ -29,6 +29,13 @@ void Debug::Draw(sf::RenderWindow* pRenderWindow)
 
 	mTexts.clear();
 
+	for (sf::RectangleShape& rectangle : mRectangles)
+	{
+		pRenderWindow->draw(rectangle);
+	}
+
+	mRectangles.clear();
+
 	for (sf::CircleShape& circle : mCircles)
 	{
 		pRenderWindow->draw(circle);
@@ -56,6 +63,17 @@ void Debug::DrawRectangle(float x, float y, float width, float height, const sf:
 	DrawLine(x + width, y, x + width, y + height, color);
 	DrawLine(x + width, y + height, x, y + height, color);
 	DrawLine(x, y + height, x, y, color);
+}
+
+void Debug::DrawFilledRectangle(float x, float y, float width, float height, const sf::Color& color)
+{
+	sf::RectangleShape rect;
+
+	rect.setPosition(sf::Vector2f(x, y));
+	rect.setSize(sf::Vector2f(width, height));
+	rect.setFillColor(color);
+
+	Debug::Get()->mRectangles.push_back(rect);
 }
 
 void Debug::DrawCircle(float x, float y, float radius, const sf::Color& color)
